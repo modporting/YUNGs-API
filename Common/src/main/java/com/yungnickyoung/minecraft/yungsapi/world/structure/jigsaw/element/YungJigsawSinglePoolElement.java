@@ -232,13 +232,14 @@ public class YungJigsawSinglePoolElement extends YungJigsawPoolElement {
         List<StructureTemplate.StructureBlockInfo> dataBlocks = Lists.newArrayList();
 
         for (StructureTemplate.StructureBlockInfo block : structureBlocks) {
-            StructureMode structureMode = StructureMode.valueOf(block.nbt().getString("mode"));
+            StructureMode structureMode = StructureMode.valueOf(block.nbt().getString("mode").get());
             if (structureMode == StructureMode.DATA) {
                 dataBlocks.add(block);
             }
         }
 
         return dataBlocks;
+
     }
 
     public static <E extends YungJigsawSinglePoolElement> RecordCodecBuilder<E, Holder<StructureProcessorList>> processorsCodec() {
